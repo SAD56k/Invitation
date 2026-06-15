@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎀 Akhanya's Birthday Party Invitation!🎀</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet"/>
+  <link id="faviconIcon" rel="icon" href="image/hello-kitty-s-face-on-a-purple-gradient-background.jpg" type="image/jpeg"/>
+
+  <script>
+    const IMG_BIRTHDAY   = 'image/hello kitty- happy birthday.jpg';
+    const IMG_LOGO       = 'image/hello-kitty-s-face-on-a-purple-gradient-background.jpg';
+    const IMG_BACKGROUND = 'image/Invitation_background.jpg';
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pk:  #FF3D88;
+      --pk2: #FF6BAC;
+      --pk3: #FFB3D0;
+      --pk4: #FFE4EF;
+      --pk5: #FFF0F7;
+      --red: #FF0040;
+      --txt: #4A0020;
+      --yel: #FFD700;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      /* Background image is set via JS below so it picks up the IMG_BACKGROUND variable */
+      background-size: 320px;
+      background-repeat: repeat;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background: rgba(255, 200, 225, 0.42);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── PAGES ── */
+    .page { position: relative; z-index: 1; min-height: 100vh; }
+    .page-hidden { display: none !important; }
+
+    /* ── POPUP OVERLAY ── */
+    .popup-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(255, 0, 64, 0.15);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center; justify-content: center;
+      animation: fadeIn 0.25s ease;
+    }
+    .popup-overlay.open { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .popup-img-box {
+      position: relative;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+    }
+
+    .popup-img {
+      max-width: min(90vw, 520px);
+      max-height: 85vh;
+      border-radius: 24px;
+      border: 5px solid white;
+      box-shadow: 0 20px 80px rgba(255,0,64,0.5), 0 0 0 2px var(--pk);
+      display: block;
+    }
+
+    .popup-close {
+      position: absolute; top: -16px; right: -16px;
+      width: 40px; height: 40px;
+      background: var(--red); color: white;
+      border: 3px solid white; border-radius: 50%;
+      font-size: 1.2rem; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .popup-close:hover { transform: scale(1.15); background: var(--pk); }
+
+    .tap-hint {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(255,0,64,0.85); color: white;
+      font-size: 0.7rem; font-weight: 800;
+      padding: 3px 8px; border-radius: 20px;
+      pointer-events: none;
+    }
+
+    /* ── INVITE PAGE ── */
+    #invite-page {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .invite-card {
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 12px 60px rgba(255,61,136,0.35), 0 3px 16px rgba(255,61,136,0.2);
+      max-width: 500px; width: 100%;
+      overflow: hidden;
+      border: 4px solid var(--pk);
+    }
+
+    .invite-banner {
+      background: linear-gradient(135deg, var(--pk) 0%, var(--red) 100%);
+      padding: 1.8rem 2rem 2rem;
+      text-align: center; position: relative;
+    }
+
+    .invite-banner::after {
+      content: '';
+      position: absolute; bottom: -20px; left: 0; right: 0;
+      height: 40px; background: white;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+
+    .hk-logo {
+      width: 90px; height: 90px; object-fit: contain;
+      display: block; margin: 0 auto 0.4rem;
+      filter: drop-shadow(0 4px 16px rgba(255,255,255,0.6));
+      animation: logoBounce 3s ease-in-out infinite;
+    }
+    @keyframes logoBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%       { transform: translateY(-6px) scale(1.04); }
+    }
+
+    .invite-banner h1 {
+      font-family: 'Pacifico', cursive;
+      color: white;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+      line-height: 1.2; margin-bottom: 0.3rem;
+    }
+
+    .invite-banner .tagline {
+      color: rgba(255,255,255,0.95);
+      font-size: 0.95rem; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    .hero-img-wrap {
+      position: relative; cursor: pointer;
+      margin-top: 1.2rem;
+    }
+
+    .hero-img {
+      width: 100%; max-width: 300px;
+      border-radius: 20px;
+      border: 4px solid rgba(255,255,255,0.6);
+      box-shadow: 0 6px 28px rgba(0,0,0,0.25);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+      display: block; margin: 0 auto;
+    }
+    .hero-img:hover {
+      transform: scale(1.08) rotate(-1deg);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    }
+
+    .invite-body { padding: 2.8rem 2rem 2.2rem; }
+
+    /* ── PARTY ACTIVITIES BADGE ROW ── */
+    .activities {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      justify-content: center; margin-bottom: 1.5rem;
+    }
+    .act-badge {
+      background: var(--pk4);
+      border: 2px solid var(--pk3);
+      border-radius: 50px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.85rem; font-weight: 800;
+      color: var(--red);
+    }
+
+    .event-details {
+      background: var(--pk5); border-radius: 20px;
+      padding: 1.1rem 1.3rem; margin-bottom: 1.6rem;
+      border: 2.5px dashed var(--pk2);
+    }
+
+    .detail-row {
+      display: flex; align-items: flex-start;
+      gap: 0.8rem; padding: 0.5rem 0;
+      font-size: 0.97rem; color: var(--txt); font-weight: 700;
+    }
+    .detail-row + .detail-row { border-top: 1px solid var(--pk3); }
+    .detail-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .lbl { display: block; font-size: 0.75rem; font-weight: 900; color: var(--pk); text-transform: uppercase; letter-spacing: 0.6px; }
+
+    .rsvp-q { text-align: center; font-size: 1rem; color: var(--txt); font-weight: 800; margin-bottom: 1rem; opacity: 0.75; }
+    .rsvp-btns { display: flex; gap: 1rem; justify-content: center; }
+
+    .btn {
+      flex: 1; max-width: 200px;
+      padding: 0.9rem 1rem; border: none; border-radius: 50px;
+      font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 900;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn:active { transform: scale(0.97); }
+    .btn-yes { background: linear-gradient(135deg, var(--pk), var(--red)); color: white; box-shadow: 0 5px 20px rgba(255,61,136,0.5); }
+    .btn-no  { background: var(--pk4); color: var(--pk); border: 2.5px solid var(--pk2); }
+
+    /* ── NO PAGE ── */
+    #no-page {
+      display: flex; align-items: center; justify-content: center;
+      padding: 3rem 1.5rem; text-align: center; flex-direction: column;
+    }
+    .no-card {
+      background: white; border-radius: 28px;
+      padding: 3rem 2.5rem; max-width: 420px;
+      box-shadow: 0 8px 40px rgba(255,61,136,0.25);
+      border: 3px solid var(--pk3);
+    }
+    .no-card .sad { font-size: 4.5rem; display: block; margin-bottom: 1rem; }
+    .no-card h2 { font-family: 'Pacifico', cursive; font-size: 1.8rem; color: var(--pk); margin-bottom: 0.8rem; }
+    .no-card p  { color: var(--txt); font-size: 1rem; font-weight: 600; opacity: 0.75; line-height: 1.7; margin-bottom: 1.5rem; }
+    .btn-back {
+      background: var(--pk4); color: var(--pk); border: 2.5px solid var(--pk2);
+      padding: 0.75rem 2rem; border-radius: 50px;
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-back:hover { background: var(--pk); color: white; }
+
+    /* ── YES PAGE ── */
+    #yes-page { padding: 0 1rem 5rem; display: flex; flex-direction: column; align-items: center; }
+
+    .hk-strip {
+      width: 100%;
+      background: linear-gradient(90deg, var(--red), var(--pk), #FF69B4, var(--pk), var(--red));
+      background-size: 300%; animation: flowPink 4s ease infinite;
+      padding: 0.9rem 0; text-align: center;
+      font-size: 1.8rem; letter-spacing: 10px;
+      border-radius: 0 0 20px 20px; margin-bottom: 1.8rem;
+      box-shadow: 0 4px 20px rgba(255,61,136,0.4);
+    }
+    @keyframes flowPink {
+      0%, 100% { background-position: 0% 50%; }
+      50%       { background-position: 100% 50%; }
+    }
+
+    .yes-hdr { text-align: center; margin-bottom: 1.4rem; }
+    .yes-hdr h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      color: var(--red); line-height: 1.2;
+    }
+    .yes-hdr p { color: var(--pk); font-weight: 800; font-size: 1.05rem; margin-top: 0.4rem; }
+
+    .yes-logo {
+      display: block; margin: 0 auto 1.8rem;
+      width: 150px; height: 150px; object-fit: contain;
+      filter: drop-shadow(0 8px 28px rgba(255,61,136,0.45));
+      animation: float 2.5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50%       { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    /* ── FORM CARDS ── */
+    .form-card {
+      background: white; border-radius: 28px; padding: 1.8rem;
+      max-width: 560px; width: 100%;
+      box-shadow: 0 6px 36px rgba(255,61,136,0.18);
+      border: 3px solid var(--pk3); margin-bottom: 1.3rem;
+    }
+    .sec-title {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-family: 'Pacifico', cursive; font-size: 1.25rem; color: var(--red);
+      margin-bottom: 1.2rem;
+    }
+    .fg { margin-bottom: 1.1rem; }
+    label.field-lbl {
+      display: block; font-weight: 900; color: var(--txt);
+      font-size: 0.82rem; margin-bottom: 0.35rem;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    input[type="text"], input[type="number"], input[type="email"], select, textarea {
+      width: 100%; padding: 0.75rem 1rem;
+      border: 2.5px solid var(--pk3); border-radius: 14px;
+      font-family: 'Nunito', sans-serif; font-size: 0.97rem;
+      font-weight: 600; color: var(--txt); background: var(--pk5);
+      outline: none; transition: border-color 0.2s, background 0.2s;
+      appearance: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--pk); background: white; }
+    textarea { resize: vertical; min-height: 80px; }
+
+    /* ── TILE SELECTORS (checkbox / radio) ── */
+    .tile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .tile-grid.three-col { grid-template-columns: 1fr 1fr 1fr; }
+    .tile-grid.four-col  { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+    .mo { position: relative; }
+    .mo input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .mo label {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.3rem; padding: 0.9rem 0.5rem;
+      background: var(--pk5); border: 2.5px solid var(--pk3);
+      border-radius: 18px; cursor: pointer; text-align: center;
+      transition: all 0.15s; font-size: 0.83rem; font-weight: 700;
+      color: var(--txt); letter-spacing: 0;
+    }
+    .mo label .em { font-size: 1.7rem; display: block; }
+    .mo input:checked + label {
+      background: var(--pk4); border-color: var(--pk);
+      box-shadow: 0 3px 16px rgba(255,61,136,0.3); color: var(--red);
+    }
+    .mo label:hover { border-color: var(--pk2); background: var(--pk4); }
+
+    /* Radio tiles: only one can be selected — visually same */
+    .mo input[type="radio"]:checked + label {
+      background: var(--pk4); border-color: var(--pk);
+      box-shadow: 0 3px 16px rgba(255,61,136,0.3); color: var(--red);
+    }
+
+    .hint { font-size: 0.8rem; color: var(--pk2); font-weight: 700; margin-bottom: 0.8rem; }
+
+    /* ── DIVIDER ── */
+    .or-divider {
+      text-align: center; font-weight: 900; color: var(--pk);
+      font-size: 0.9rem; margin: 0.6rem 0;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .or-divider::before, .or-divider::after {
+      content: ''; flex: 1; height: 2px; background: var(--pk3);
+    }
+
+    /* ── SUBMIT ── */
+    .submit-wrap { text-align: center; max-width: 560px; width: 100%; }
+    .stars { font-size: 1.4rem; letter-spacing: 8px; color: var(--pk); margin: 0.6rem 0 1rem; }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--pk), var(--red));
+      color: white; border: none; padding: 1.1rem 3rem; border-radius: 50px;
+      font-family: 'Pacifico', cursive; font-size: 1.3rem; cursor: pointer;
+      box-shadow: 0 8px 30px rgba(255,61,136,0.55);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-submit:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(255,61,136,0.6); }
+
+    /* ── THANKS PAGE ── */
+    #thanks-page {
+      display: flex; align-items: center; justify-content: center;
+      padding: 3rem 1.5rem; text-align: center; flex-direction: column;
+      min-height: 100vh;
+    }
+    .thanks-card {
+      background: white; border-radius: 32px;
+      padding: 3rem 2.5rem; max-width: 480px; width: 100%;
+      box-shadow: 0 12px 60px rgba(255,61,136,0.35);
+      border: 4px solid var(--pk); position: relative; overflow: hidden;
+    }
+    .thanks-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 10px;
+      background: repeating-linear-gradient(90deg,
+        var(--pk)   0,  var(--pk)   20px,
+        var(--red)  20px, var(--red)  40px,
+        var(--yel)  40px, var(--yel)  60px,
+        #FF69B4     60px, #FF69B4    80px);
+    }
+    .thanks-card h2 {
+      font-family: 'Pacifico', cursive; color: var(--red);
+      font-size: 2.2rem; margin: 1.2rem 0 0.7rem;
+    }
+    .thanks-msg { color: var(--txt); font-weight: 600; font-size: 1rem; line-height: 1.8; opacity: 0.82; }
+    .tname { color: var(--pk); font-weight: 900; }
+    .sum-box {
+      background: var(--pk5); border-radius: 18px;
+      padding: 1.1rem; margin: 1.3rem 0;
+      text-align: left; border: 2px dashed var(--pk2);
+    }
+    .sum-row {
+      display: flex; gap: 0.6rem; align-items: flex-start;
+      font-size: 0.94rem; font-weight: 700; color: var(--txt); padding: 0.3rem 0;
+    }
+    .sum-row span:first-child { flex-shrink: 0; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      .rsvp-btns { flex-direction: column; align-items: center; }
+      .btn { max-width: 280px; }
+      .tile-grid.four-col { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     POPUP OVERLAY — shows birthday image full-size on click
+══════════════════════════════════════════════════════════════ -->
+<div class="popup-overlay" id="popupOverlay" onclick="closePopup(event)">
+  <div class="popup-img-box">
+    <!-- Image set by JS from IMG_BIRTHDAY variable above -->
+    <img id="popupImg" src="image/hello kitty- happy birthday.jpg" class="popup-img" alt="Happy Birthday Hello Kitty"/>
+    <button class="popup-close" onclick="closePopupBtn()">✕</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 1 — INVITATION
+══════════════════════════════════════════════════════════════ -->
+<div class="page" id="invite-page">
+  <div class="invite-card">
+
+    <div class="invite-banner">
+      <!-- LOGO IMAGE — set by JS -->
+      <img id="logoImg" src="image/hello-kitty-s-face-on-a-purple-gradient-background.jpg" class="hk-logo" alt="Hello Kitty"/>
+
+      <h1>You're Invited! 🎀</h1>
+      <p class="tagline">to a magical birthday celebration ✨</p>
+
+      <!-- BIRTHDAY GROUP IMAGE — click/tap to pop up -->
+      <div class="hero-img-wrap">
+        <img id="heroImg" src="image/hello-kitty-s-face-on-a-purple-gradient-background.jpg" class="hero-img" alt="Happy Birthday Hello Kitty" onclick="openPopup()"/>
+        <span class="tap-hint">🔍 Tap to zoom</span>
+      </div>
+    </div>
+
+    <div class="invite-body">
+
+      <!-- What's happening that evening -->
+      <div class="activities">
+        <span class="act-badge">🍷 Sip &amp; Paint</span>
+        <span class="act-badge">🍣 Dinner</span>
+        <span class="act-badge">🎬 Movie Night</span>
+      </div>
+
+      <!-- Event details -->
+      <div class="event-details">
+        <div class="detail-row">
+          <span class="detail-icon">🎂</span>
+          <div><span class="lbl">Celebrating</span>Akhanya's Birthday!</div>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">📅</span>
+          <div><span class="lbl">Date &amp; Time</span>TBA</div>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">📍</span>
+          <div><span class="lbl">Location</span>TBA</div>
+        </div>
+        <div class="detail-row">
+          <span class="detail-icon">📬</span>
+          <div><span class="lbl">RSVP By</span>Friday, July 4th</div>
+        </div>
+      </div>
+
+      <p class="rsvp-q">Will you be joining us? 💕</p>
+      <div class="rsvp-btns">
+        <button class="btn btn-yes" onclick="showPage('yes-page')">🎀 Yes, I'll be there!</button>
+        <button class="btn btn-no"  onclick="showPage('no-page')">😢 Can't make it</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 2 — CAN'T MAKE IT
+══════════════════════════════════════════════════════════════ -->
+<div class="page page-hidden" id="no-page">
+  <div class="no-card">
+    <span class="sad">😿</span>
+    <h2>Aw, we'll miss you!</h2>
+    <p>That's okay — we'll save you a glass of bubbly and a Hello Kitty hug for next time! 💕</p>
+    <button class="btn-back" onclick="showPage('invite-page')">← Go Back</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 3 — YES! RSVP FORM
+══════════════════════════════════════════════════════════════ -->
+<div class="page page-hidden" id="yes-page">
+
+  <div class="hk-strip">🎀 🌸 🎀 🌸 🎀 🌸 🎀 🌸 🎀</div>
+
+  <div class="yes-hdr">
+    <h2>Yay! You're coming! 🎉</h2>
+    <p>Help us plan the perfect evening for you 💖</p>
+  </div>
+
+  <!-- Animated logo on Yes page -->
+  <img id="yesLogoImg" src="image/hello-kitty-s-face-on-a-purple-gradient-background.jpg" class="yes-logo" alt="Hello Kitty"/>
+
+  <!-- ── YOUR INFO ── -->
+  <div class="form-card">
+    <div class="sec-title"><span>🌸</span> Your Info</div>
+
+    <div class="fg">
+      <label class="field-lbl" for="guestName">Your Name</label>
+      <input type="text" id="guestName" placeholder="e.g. Emma Smith"/>
+    </div>
+
+    <div class="fg">
+      <label class="field-lbl" for="guestEmail">Your Email (optional)</label>
+      <input type="email" id="guestEmail" placeholder="e.g. emma@email.com"/>
+    </div>
+
+    <div class="fg" style="margin-bottom:0">
+      <label class="field-lbl" for="guestCount">Number of Guests Attending</label>
+      <input type="number" id="guestCount" min="1" max="10" value="1"/>
+    </div>
+  </div>
+
+  <!-- ── DRINKS ── -->
+  <div class="form-card">
+    <div class="sec-title"><span>🥂</span> Drinks</div>
+    <p class="hint">Choose all that apply!</p>
+
+    <div class="tile-grid three-col">
+      <div class="mo">
+        <input type="checkbox" id="dr1" name="drink" value="Wine 🍷"/>
+        <label for="dr1"><span class="em">🍷</span>Wine</label>
+      </div>
+      <div class="mo">
+        <input type="checkbox" id="dr2" name="drink" value="Sparkling Water 💧"/>
+        <label for="dr2"><span class="em">💧</span>Sparkling Water</label>
+      </div>
+      <div class="mo">
+        <input type="checkbox" id="dr3" name="drink" value="Juice 🧃"/>
+        <label for="dr3"><span class="em">🧃</span>Juice</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DINNER — CHOOSE ONE ── -->
+  <div class="form-card">
+    <div class="sec-title"><span>🍽️</span> Dinner — Choose One</div>
+    <p class="hint">Pick your dinner for the evening!</p>
+
+    <div class="tile-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="mo">
+        <input type="radio" id="meal1" name="meal" value="Sushi 🍣"/>
+        <label for="meal1"><span class="em">🍣</span>Sushi</label>
+      </div>
+      <div class="mo">
+        <input type="radio" id="meal2" name="meal" value="Pizza 🍕"/>
+        <label for="meal2"><span class="em">🍕</span>Pizza</label>
+      </div>
+    </div>
+
+    <!-- Pizza topping options — only shown when Pizza is selected -->
+    <div id="pizzaOptions" style="display:none; margin-top: 1rem;">
+      <div class="or-divider">🍕 Choose your pizza topping</div>
+      <div class="tile-grid" style="grid-template-columns: 1fr 1fr; margin-top:0.6rem;">
+        <div class="mo">
+          <input type="radio" id="pz1" name="pizza" value="Margherita"/>
+          <label for="pz1"><span class="em">🧀</span>Margherita</label>
+        </div>
+        <div class="mo">
+          <input type="radio" id="pz2" name="pizza" value="Pepperoni"/>
+          <label for="pz2"><span class="em">🔴</span>Pepperoni</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="fg" style="margin-top:1.1rem; margin-bottom:0">
+      <label class="field-lbl" for="dietary">Allergies or Dietary Needs?</label>
+      <textarea id="dietary" placeholder="e.g. Nut allergy, vegetarian, gluten-free..."></textarea>
+    </div>
+  </div>
+
+  <!-- ── SIP & PAINT ── -->
+  <div class="form-card">
+    <div class="sec-title"><span>🎨</span> Sip &amp; Paint</div>
+    <p class="hint" style="margin-bottom:0; line-height:1.6;">
+      We'll be painting together after dinner — all supplies provided! 🖌️<br/>
+      Let us know if you have any colour preferences or painting ideas below (optional).
+    </p>
+    <div class="fg" style="margin-top:1rem; margin-bottom:0">
+      <label class="field-lbl" for="paintNote">Any ideas or requests?</label>
+      <textarea id="paintNote" placeholder="e.g. I love florals, pastel colours, abstract..."></textarea>
+    </div>
+  </div>
+
+  <!-- ── MOVIE NIGHT ── -->
+  <div class="form-card">
+    <div class="sec-title"><span>🎬</span> Movie Night — Vote for a Genre</div>
+    <p class="hint">We'll pick the most popular vote for the evening film!</p>
+
+    <div class="tile-grid four-col">
+      <div class="mo">
+        <input type="radio" id="mv1" name="movie" value="Rom-Com 💕"/>
+        <label for="mv1"><span class="em">💕</span>Rom-Com</label>
+      </div>
+      <div class="mo">
+        <input type="radio" id="mv2" name="movie" value="Rom-Action 💥"/>
+        <label for="mv2"><span class="em">💥</span>Rom-Action</label>
+      </div>
+      <div class="mo">
+        <input type="radio" id="mv3" name="movie" value="Thriller 😱"/>
+        <label for="mv3"><span class="em">😱</span>Thriller</label>
+      </div>
+      <div class="mo">
+        <input type="radio" id="mv4" name="movie" value="Sci-Fi 🚀"/>
+        <label for="mv4"><span class="em">🚀</span>Sci-Fi</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MESSAGE ── -->
+  <div class="form-card">
+    <div class="sec-title"><span>💌</span> Leave a Message</div>
+    <div class="fg" style="margin-bottom:0">
+      <label class="field-lbl" for="msg">Birthday wishes for Akhanya (optional) and movie preferences</label>
+      <textarea id="msg" placeholder="Write something sweet for the birthday girl! 🎀"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-wrap">
+    <div class="stars">🎀 🌸 🎀 🌸 🎀</div>
+    <button class="btn-submit" onclick="submitRSVP()">🎀 Send my RSVP! 🎀</button>
+  </div>
+  <dsign style="margin-top:2.5rem; font-size:0.8rem; color:var(--pk2); font-weight:700;">
+    Made with 💖 by Simphiwe D@EasyTech
+  </dsign>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 4 — THANK YOU
+══════════════════════════════════════════════════════════════ -->
+<div class="page page-hidden" id="thanks-page">
+  <div class="thanks-card">
+    <img id="thanksLogoImg" src="" style="width:90px;display:block;margin:1rem auto 0;animation:logoBounce 3s ease-in-out infinite;" alt="Hello Kitty"/>
+    <h2>See you there! 🎉</h2>
+    <p class="thanks-msg">
+      We can't wait to celebrate with you, <span class="tname" id="cName">friend</span>! 🥳<br/>
+      Akhanya is going to be SO happy.<br/>See you on <strong>July 12th</strong> at 6 PM! 🎂
+    </p>
+    <div class="sum-box" id="sumBox"></div>
+    <div class="stars">🎀 🌸 🎀 🌸 🎀</div>
+    <p style="font-size:0.83rem; color:var(--pk2); font-weight:700; margin-top:0.5rem;">Keep this as your reminder — see you there! 💕</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════════ -->
+<script>
+  /* ── Apply images from the variables at the top of the file ── */
+  document.getElementById('heroImg').src       = IMG_BIRTHDAY;
+  document.getElementById('popupImg').src      = IMG_BIRTHDAY;
+  document.getElementById('logoImg').src       = IMG_LOGO;
+  document.getElementById('yesLogoImg').src    = IMG_LOGO;
+  document.getElementById('thanksLogoImg').src = IMG_LOGO;
+  document.body.style.backgroundImage         = `url('${IMG_BACKGROUND}')`;
+
+  /* ── Page navigation ── */
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('page-hidden'));
+    document.getElementById(id).classList.remove('page-hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── Popup open / close ── */
+  function openPopup() {
+    document.getElementById('popupOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePopup(e) {
+    if (e.target === document.getElementById('popupOverlay')) closePopupBtn();
+  }
+  function closePopupBtn() {
+    document.getElementById('popupOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopupBtn(); });
+
+  /* ── Show pizza options only when Pizza is selected ── */
+  document.querySelectorAll('input[name="meal"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.getElementById('pizzaOptions').style.display =
+        document.querySelector('input[name="meal"]:checked')?.value.startsWith('Pizza')
+          ? 'block' : 'none';
+    });
+  });
+
+  /* ── Submit RSVP ── */
+  function submitRSVP() {
+    const name   = document.getElementById('guestName').value.trim()  || 'Friend';
+    const email  = document.getElementById('guestEmail').value.trim();
+    const count  = document.getElementById('guestCount').value         || '1';
+    const diet   = document.getElementById('dietary').value.trim();
+    const paint  = document.getElementById('paintNote').value.trim();
+    const msg    = document.getElementById('msg').value.trim();
+
+    const drinks = [...document.querySelectorAll('input[name="drink"]:checked')].map(c => c.value);
+    const meal   = document.querySelector('input[name="meal"]:checked')?.value  || '—';
+    const pizza  = document.querySelector('input[name="pizza"]:checked')?.value;
+    const movie  = document.querySelector('input[name="movie"]:checked')?.value || '—';
+
+    document.getElementById('cName').textContent = name;
+
+    let mealDisplay = meal;
+    if (pizza && meal.startsWith('Pizza')) mealDisplay = `${meal} (${pizza})`;
+
+    let html = '';
+    html += `<div class="sum-row"><span>👤</span><span><strong>Name:</strong> ${name}</span></div>`;
+    if (email)         html += `<div class="sum-row"><span>📧</span><span><strong>Email:</strong> ${email}</span></div>`;
+    html += `<div class="sum-row"><span>🎈</span><span><strong>Guests:</strong> ${count}</span></div>`;
+    if (drinks.length) html += `<div class="sum-row"><span>🥂</span><span><strong>Drinks:</strong> ${drinks.join(', ')}</span></div>`;
+    html += `<div class="sum-row"><span>🍽️</span><span><strong>Dinner:</strong> ${mealDisplay}</span></div>`;
+    if (diet)          html += `<div class="sum-row"><span>⚠️</span><span><strong>Dietary:</strong> ${diet}</span></div>`;
+    if (paint)         html += `<div class="sum-row"><span>🎨</span><span><strong>Paint ideas:</strong> ${paint}</span></div>`;
+    html += `<div class="sum-row"><span>🎬</span><span><strong>Movie vote:</strong> ${movie}</span></div>`;
+    if (msg)           html += `<div class="sum-row"><span>💌</span><span><em>"${msg}"</em></span></div>`;
+
+    document.getElementById('sumBox').innerHTML = html;
+    showPage('thanks-page');
+  }
+</script>
+
+</body>
+</html>
